@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SUPPORT_DB_PATH: /data/support.sqlite3
+    volumes:
+      - support-data:/data
+
+volumes:
+  support-data:
